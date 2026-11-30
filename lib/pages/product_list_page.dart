@@ -94,6 +94,7 @@ class _ProductListPageState extends State<ProductListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.black,
         // Hình tròn ở bên trái navbar, bấm vào mở trang profile
         leading: Padding(
           padding: const EdgeInsets.all(8),
@@ -104,7 +105,10 @@ class _ProductListPageState extends State<ProductListPage> {
             ),
           ),
         ),
-        title: const Text('Easy'),
+        title: const Text('Shop Easy', style: TextStyle(
+          color: Colors.white,
+          fontSize: 24
+        ),),
       ),
       body: Column(
         children: [
@@ -150,7 +154,15 @@ class _ProductListPageState extends State<ProductListPage> {
       return const Center(child: Text('Không tìm thấy sản phẩm nào'));
     }
 
-    return ListView.builder(
+    return GridView.builder(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+      // 2 cột; mainAxisExtent cố định chiều cao mỗi ô để các card đều nhau
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 8,
+        mainAxisSpacing: 8,
+        mainAxisExtent: 320,
+      ),
       itemCount: _products.length,
       itemBuilder: (context, index) {
         final product = _products[index];

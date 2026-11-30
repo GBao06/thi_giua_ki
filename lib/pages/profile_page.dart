@@ -28,7 +28,17 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Trang cá nhân')),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: const Text(
+          'Trang cá nhân',
+          style: TextStyle(color: Colors.white),
+        ),
+        backgroundColor: Colors.black,
+      ),
       body: FutureBuilder<User>(
         future: _future,
         builder: (context, snapshot) {
@@ -97,7 +107,8 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget _row(IconData icon, String label, String value) {
     return ListTile(
       leading: Icon(icon),
-      title: Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+      title:
+          Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
       subtitle: Text(value, style: const TextStyle(fontSize: 16)),
     );
   }

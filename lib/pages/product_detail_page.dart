@@ -53,7 +53,18 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     final p = widget.product;
 
     return Scaffold(
-      appBar: AppBar(title: Text(p.title, overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Text(
+          p.title,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Colors.white),
+        ),
+        backgroundColor: Colors.black,
+      ),
       body: ListView(
         children: [
           _buildImageSlider(),
@@ -90,7 +101,8 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 const SizedBox(height: 16),
                 Text(p.description),
                 const Divider(height: 32),
-                _infoRow(Icons.inventory_2_outlined, 'Còn lại: ${p.stock} sản phẩm'),
+                _infoRow(
+                    Icons.inventory_2_outlined, 'Còn lại: ${p.stock} sản phẩm'),
                 _infoRow(Icons.local_shipping_outlined, p.shippingInformation),
                 _infoRow(Icons.verified_outlined, p.warrantyInformation),
                 _infoRow(Icons.assignment_return_outlined, p.returnPolicy),
@@ -124,6 +136,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
               Expanded(
                 child: ElevatedButton(
                   onPressed: () => showMessage(context, 'Mua ngay: ${p.title}'),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.deepOrange,
+                      foregroundColor: Colors.white),
                   child: const Text('Mua ngay'),
                 ),
               ),
